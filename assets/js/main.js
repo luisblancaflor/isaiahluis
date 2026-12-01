@@ -12,8 +12,8 @@ $('main h1,main .g2>*,main .sk>*,.card,.cr,.logo-note>*,.ft>*').forEach((el,i)=>
 // hero parallax
 const hero=document.querySelector('.hero');
 if(hero&&hov&&!calm){const [s1,s2,m]=$('img',hero);hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-s1.style.transform=`translate(${46+x*40}px,${10+y*20}px)`;s2.style.transform=`translate(${-44+x*-40}px,${6+y*-16}px)`;m.style.transform=`translate(${x*-10}px,${y*-6}px)`});
-hero.addEventListener('mouseleave',()=>[s1,s2,m].forEach(i=>i.style.transform=''))}
+s1.style.transform=`translate(${46+x*40}px,${10+y*20}px)`;s2.style.transform=`translate(${-44+x*-40}px,${6+y*-16}px)`;m.style.transform=`translate(${x*-10}px,${y*-6}px)`;$('.tl',hero).forEach((t,i)=>{const d=10+(i%3)*8;t.style.translate=`${x*d}px ${y*d}px`})});
+hero.addEventListener('mouseleave',()=>{[s1,s2,m].forEach(i=>i.style.transform='');$('.tl',hero).forEach(t=>t.style.translate='')})}
 // card tilt
 if(hov&&!calm)$('.card:not(.soon),.pl').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transition='transform .1s';c.style.transform=`perspective(800px) rotateX(${-y*6}deg) rotateY(${x*8}deg) translateY(-6px)`});
 c.addEventListener('mouseleave',()=>{c.style.transition='';c.style.transform=''})});

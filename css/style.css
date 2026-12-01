@@ -54,3 +54,11 @@ body{animation:fin .5s both}@keyframes fin{from{opacity:0}}body.leaving{opacity:
 .zoom{cursor:zoom-in}.lb{position:fixed;inset:0;z-index:50;background:rgba(10,11,13,.9);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .25s;cursor:zoom-out}
 .lb.on{opacity:1;pointer-events:auto}.lb img{max-width:100%;max-height:100%;object-fit:contain}
 @media(prefers-reduced-motion:reduce){body{animation:none}.js .rv{opacity:1;translate:none}}
+.tiles{position:absolute;inset:0;pointer-events:none}
+.tl{position:absolute;width:var(--s);height:var(--s);z-index:var(--z);border-radius:20%;display:grid;place-items:center;pointer-events:auto;background:linear-gradient(145deg,rgba(52,56,63,.95),rgba(24,26,30,.95));border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 28px rgba(0,0,0,.45);animation:fl 6s ease-in-out infinite;animation-delay:var(--d);transition:scale .25s,border-color .25s}
+.tl svg{width:52%;height:52%}.tl b{font:700 15px "Space Grotesk",sans-serif}
+.tl:hover{scale:1.12;border-color:rgba(255,255,255,.5)}.tl:after{content:attr(data-n);position:absolute;top:calc(100% + 8px);left:50%;translate:-50% 0;white-space:nowrap;font-size:12px;letter-spacing:.06em;background:rgba(21,22,26,.9);padding:4px 8px;opacity:0;transition:opacity .2s}.tl:hover:after{opacity:1}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-12px) rotate(calc(var(--r) * -.6))}}
+.hero .m,.hero .s1,.hero .s2{z-index:20}.hero .s1,.hero .s2{z-index:1}
+@media(max-width:900px){.tl{--s:46px!important}.tl b{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.tl{animation:none}}
