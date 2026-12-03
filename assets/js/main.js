@@ -4,7 +4,7 @@ const $=(s,r=document)=>[...r.querySelectorAll(s)];
 // scroll progress, header size, back to top
 const bar=document.createElement('div');bar.className='bar';const up=document.createElement('button');up.className='top';up.setAttribute('aria-label','Back to top');up.textContent='\u2191';document.body.append(bar,up);
 const hd=document.querySelector('header');
-const onScroll=()=>{const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;bar.style.width=(m>0?y/m*100:0)+'%';hd.classList.toggle('sm',y>20);up.classList.toggle('on',y>600)};
+const onScroll=()=>{const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;bar.style.width=(m>0?y/m*100:0)+'%';hd.classList.toggle('sm',y>20);document.documentElement.style.setProperty('--sy',y);up.classList.toggle('on',y>600)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 // reveal on scroll
 if(!calm&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
@@ -28,11 +28,20 @@ addEventListener('pageshow',()=>document.body.classList.remove('leaving'));
 
 // headline word reveal
 if(!calm)$('main h1').forEach(h=>{const t=h.textContent.trim();h.setAttribute('aria-label',t);h.innerHTML=t.split(/\s+/).map((w,i)=>`<span class="w" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`).join(' ')});
-// spotlight, ring cursor, magnetic buttons, card glow
-if(hov&&!calm){const sp=document.createElement('div'),rg=document.createElement('div');sp.className='spot';rg.className='ring';document.body.append(sp,rg);
-let tx=0,ty=0,cx=0,cy=0,run=false;const loop=()=>{cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;rg.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)};
-addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;document.documentElement.style.setProperty('--mx',tx+'px');document.documentElement.style.setProperty('--my',ty+'px');if(!run){run=true;cx=tx;cy=ty;loop()}},{passive:true});
-document.addEventListener('mouseover',e=>rg.classList.toggle('big',!!e.target.closest('a,button,.chip,.card,.tl,.pl,.zoom,.cr')));
-$('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.25}px ${(e.clientY-r.top-r.height/2)*.35}px`});b.addEventListener('mouseleave',()=>b.style.translate='')});
+// spotlight (mouse and touch)
+if(!calm){const sp=document.createElement('div');sp.className='spot';document.body.append(sp);
+const mv=(x,y)=>{const s=document.documentElement.style;s.setProperty('--mx',x+'px');s.setProperty('--my',y+'px')};
+addEventListener('mousemove',e=>mv(e.clientX,e.clientY),{passive:true});
+['touchstart','touchmove'].forEach(k=>addEventListener(k,e=>mv(e.touches[0].clientX,e.touches[0].clientY),{passive:true}))}
+// desktop: magnetic buttons, card glow
+if(hov&&!calm){$('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.25}px ${(e.clientY-r.top-r.height/2)*.35}px`});b.addEventListener('mouseleave',()=>b.style.translate='')});
 $('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}))}
+// touch: drag on the hero, tap the tool tiles and cards
+if(!hov&&!calm){
+if(hero){const [a1,a2,a3]=$('img',hero),tl=$('.tl',hero);const rs=()=>{[a1,a2,a3].forEach(i=>i.style.transform='');tl.forEach(t=>t.style.translate='')};
+hero.addEventListener('touchmove',e=>{const t=e.touches[0],r=hero.getBoundingClientRect(),x=(t.clientX-r.left)/r.width-.5,y=(t.clientY-r.top)/r.height-.5;
+a1.style.transform=`translate(${20+x*30}px,${6+y*14}px)`;a2.style.transform=`translate(${-20+x*-30}px,${4+y*-12}px)`;a3.style.transform=`translate(${x*-8}px,${y*-4}px)`;tl.forEach((t2,i)=>{const d=8+(i%3)*6;t2.style.translate=`${x*d}px ${y*d}px`})},{passive:true});
+hero.addEventListener('touchend',rs)}
+$('.tl').forEach(t=>t.addEventListener('click',()=>{t.classList.add('pop');setTimeout(()=>t.classList.remove('pop'),1500)}));
+$('.card:not(.soon)').forEach(c=>c.addEventListener('touchstart',e=>{const t=e.touches[0],r=c.getBoundingClientRect();c.style.setProperty('--x',t.clientX-r.left+'px');c.style.setProperty('--y',t.clientY-r.top+'px');c.classList.add('tap');setTimeout(()=>c.classList.remove('tap'),700)},{passive:true}))}
 })();
