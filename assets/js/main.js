@@ -8,7 +8,7 @@ const onScroll=()=>{const y=scrollY,m=document.documentElement.scrollHeight-inne
 addEventListener('scroll',onScroll,{passive:true});onScroll();up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 // reveal on scroll
 if(!calm&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-$('main h1,main .g2>*,main .sk>*,.card,.cr,.logo-note>*,.ft>*').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})}
+$('main .g2>*,main .sk>*,.card,.cr,.logo-note>*,.ft>*').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})}
 // hero parallax
 const hero=document.querySelector('.hero');
 if(hero&&hov&&!calm){const [s1,s2,m]=$('img',hero);hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -25,4 +25,14 @@ $('.card img,.logo-note img').forEach(i=>{i.classList.add('zoom');i.addEventList
 $('a[href]').forEach(a=>{const u=new URL(a.href,location.href);if(u.origin!==location.origin||a.target||u.pathname===location.pathname||/\.pdf$/.test(u.pathname))return;
 a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();document.body.classList.add('leaving');setTimeout(()=>location.href=u.href,200)})});
 addEventListener('pageshow',()=>document.body.classList.remove('leaving'));
+
+// headline word reveal
+if(!calm)$('main h1').forEach(h=>{const t=h.textContent.trim();h.setAttribute('aria-label',t);h.innerHTML=t.split(/\s+/).map((w,i)=>`<span class="w" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`).join(' ')});
+// spotlight, ring cursor, magnetic buttons, card glow
+if(hov&&!calm){const sp=document.createElement('div'),rg=document.createElement('div');sp.className='spot';rg.className='ring';document.body.append(sp,rg);
+let tx=0,ty=0,cx=0,cy=0,run=false;const loop=()=>{cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;rg.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)};
+addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;document.documentElement.style.setProperty('--mx',tx+'px');document.documentElement.style.setProperty('--my',ty+'px');if(!run){run=true;cx=tx;cy=ty;loop()}},{passive:true});
+document.addEventListener('mouseover',e=>rg.classList.toggle('big',!!e.target.closest('a,button,.chip,.card,.tl,.pl,.zoom,.cr')));
+$('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.25}px ${(e.clientY-r.top-r.height/2)*.35}px`});b.addEventListener('mouseleave',()=>b.style.translate='')});
+$('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}))}
 })();
