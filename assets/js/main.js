@@ -8,7 +8,7 @@ const onScroll=()=>{const y=scrollY,m=document.documentElement.scrollHeight-inne
 addEventListener('scroll',onScroll,{passive:true});onScroll();up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 // reveal on scroll
 if(!calm&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-$('main .g2>*,main .sk>*,.card,.cr,.logo-note>*,.ft>*').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})}
+$('main .g2>*,main .sk>*,.card,.cr,.logo-note>*,.ft>*,.cs>*,.trio>*,.tlw li,.lead2').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})}
 // hero parallax
 const hero=document.querySelector('.hero');
 if(hero&&hov&&!calm){const [s1,s2,m]=$('img',hero);hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -20,7 +20,7 @@ c.addEventListener('mouseleave',()=>{c.style.transition='';c.style.transform=''}
 // lightbox
 const lb=document.createElement('div');lb.className='lb';lb.innerHTML='<img alt="">';document.body.append(lb);const li=lb.firstChild;
 const close=()=>lb.classList.remove('on');lb.onclick=close;addEventListener('keydown',e=>e.key==='Escape'&&close());
-$('.card img,.logo-note img').forEach(i=>{i.classList.add('zoom');i.addEventListener('click',()=>{li.src=i.src;li.alt=i.alt;lb.classList.add('on')})});
+$('.card img,.logo-note img,.csi img,.pimg img,.gal2 img').forEach(i=>{i.classList.add('zoom');i.addEventListener('click',()=>{li.src=i.src;li.alt=i.alt;lb.classList.add('on')})});
 // page transition
 $('a[href]').forEach(a=>{const u=new URL(a.href,location.href);if(u.origin!==location.origin||a.target||u.pathname===location.pathname||/\.pdf$/.test(u.pathname))return;
 a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();document.body.classList.add('leaving');setTimeout(()=>location.href=u.href,200)})});
@@ -44,4 +44,8 @@ a1.style.transform=`translate(${20+x*30}px,${6+y*14}px)`;a2.style.transform=`tra
 hero.addEventListener('touchend',rs)}
 $('.tl').forEach(t=>t.addEventListener('click',()=>{t.classList.add('pop');setTimeout(()=>t.classList.remove('pop'),1500)}));
 $('.card:not(.soon)').forEach(c=>c.addEventListener('touchstart',e=>{const t=e.touches[0],r=c.getBoundingClientRect();c.style.setProperty('--x',t.clientX-r.left+'px');c.style.setProperty('--y',t.clientY-r.top+'px');c.classList.add('tap');setTimeout(()=>c.classList.remove('tap'),700)},{passive:true}))}
+
+// project pages: process steps light up, hero image follows the mouse
+if('IntersectionObserver'in window&&!calm){const po=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{threshold:.9,rootMargin:'0px 0px -25% 0px'});$('.proc li').forEach(l=>po.observe(l))}else $('.proc li').forEach(l=>l.classList.add('on'));
+const pi=document.querySelector('.pimg img');if(pi&&hov&&!calm){const bx=pi.parentElement;bx.addEventListener('mousemove',e=>{const r=bx.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;pi.style.transform=`scale(1.06) translate(${x*-16}px,${y*-10}px)`});bx.addEventListener('mouseleave',()=>pi.style.transform='')}
 })();
