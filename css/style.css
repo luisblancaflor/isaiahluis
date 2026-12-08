@@ -208,3 +208,21 @@ main{position:relative}
 .stats .stat{background-clip:padding-box,border-box}
 @media(max-width:700px){.cr{padding-right:84px}.wm{font-size:100px;opacity:.7}.cs:before{display:none}.deco{display:none}.tlw ol{padding-left:24px}.tlw li:before{left:-24px}}
 @media(prefers-reduced-motion:reduce){.deco svg,.stat,.facts,.fw,.mq2 .r,.typed{animation:none}.js .rv{filter:none}}
+
+/* ===== v11: filterable skills ===== */
+.flt{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 22px}
+.flt button{font:600 14px "Inter",sans-serif;color:var(--soft);padding:10px 20px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;transition:all .25s}
+.flt button:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+.flt button[aria-pressed=true]{color:#fff;border-color:transparent;background:linear-gradient(90deg,var(--a1),var(--a2));box-shadow:0 8px 24px color-mix(in srgb,var(--a2) 40%,transparent)}
+.flt .fc{margin-left:auto;font-size:13px;color:var(--muted)}
+.tools{grid-template-columns:repeat(4,1fr);margin-bottom:20px}.tool{display:flex;flex-direction:column;align-items:flex-start;min-height:178px}
+.tool.hide{display:none}.tool.pop{animation:pop .45s ease both}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.ic{width:52px;height:52px;display:grid;place-items:center;margin-bottom:14px;color:var(--a2)}.ic img,.ic svg{width:44px;height:44px}.ic.inv img{filter:invert(1)}.ic b{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;font:700 20px "Space Grotesk",sans-serif;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);margin:0}
+.tool h4{margin:0 0 8px}.tool .us{margin-top:auto;padding-top:10px;font-size:12px;color:var(--a3)}
+.lv{display:inline-flex;align-items:center;gap:5px}.lv u{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);text-decoration:none}
+.lv.l1 u:nth-child(1),.lv.l2 u:nth-child(-n+2),.lv.l3 u{background:var(--a2);box-shadow:0 0 8px color-mix(in srgb,var(--a2) 70%,transparent)}
+.lv s{text-decoration:none;font-size:12px;font-weight:600;color:var(--soft);margin-left:4px}
+.legend{display:flex;flex-wrap:wrap;gap:12px 28px;margin:0 0 56px;padding-top:6px}.legend .lv s{font-weight:400;color:var(--muted)}
+@media(max-width:900px){.tools{grid-template-columns:repeat(2,1fr)}.flt .fc{width:100%;margin:0}}
+@media(max-width:420px){.tools{gap:10px}.tool{padding:14px;min-height:160px}}
+.ic img[src*="mysql"],.ic img[src*="java"]{filter:brightness(1.5) saturate(1.2)}

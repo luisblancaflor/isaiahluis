@@ -88,3 +88,9 @@ const ty=document.querySelector('.typed');if(ty&&!calm){const w=ty.dataset.w.spl
 // timeline progress line and dots
 const tl=document.querySelector('.tlw ol');if(tl){const li=[...tl.children];const up=()=>{const r=tl.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.65-r.top)/r.height));tl.style.setProperty('--tp',p);li.forEach(l=>{const q=l.getBoundingClientRect();l.classList.toggle('on',q.top<innerHeight*.65)})};addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}
 })();
+
+// v11: skills filter
+(()=>{const bar=document.querySelector('.flt');if(!bar)return;const tiles=[...document.querySelectorAll('.tool')],fc=bar.querySelector('.fc');
+const apply=k=>{let n=0;tiles.forEach(t=>{const show=k==='all'||t.dataset.c===k;t.classList.toggle('hide',!show);if(show){n++;t.classList.add('in');t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}});
+bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k));fc.textContent=n+(n===1?' skill':' skills')};
+bar.addEventListener('click',e=>{const b=e.target.closest('button');if(b)apply(b.dataset.f)});apply('all')})();
