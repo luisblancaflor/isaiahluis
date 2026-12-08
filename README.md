@@ -2,7 +2,7 @@
 
 Plain HTML and CSS. No build step, no framework.
 
-- `index.html`, `about.html`, `skills.html`, `work.html`: the four pages
+- `index.html`, `about.html`, `skills.html`, `work.html`, and one `project-*.html` page per project
 - `css/style.css`: all the styling
 - `assets/img/`: photos and project screenshots (replace a file, keep its name)
 - `assets/resume.pdf`: the resume that the Download buttons open
